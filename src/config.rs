@@ -78,10 +78,9 @@ lazy_static::lazy_static! {
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
-    // TecnoAsist: el servidor libre (hbbs/hbbr) no tiene cuentas; se oculta "Iniciar sesion".
-    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
-        ("disable-account".to_owned(), "Y".to_owned()),
-    ]));
+    // TecnoAsist: cuentas activas contra el servidor propio https://asist.tecnopccs.com
+    // (rustdesk-api); la app solo muestra Libreta/Grupos tras iniciar sesion.
+    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
 }
 
